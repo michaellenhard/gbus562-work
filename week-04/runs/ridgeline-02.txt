@@ -1,0 +1,65 @@
+Sender:  kevin.walsh@ridgelinehotels.example
+Subject: Time off for a funeral
+Email:   C:\Users\micha\Documents\gbus562-work\week-04\ridgeline-hotels\sample-emails\02-kevin-bereavement.eml
+Org:     C:\Users\micha\Documents\gbus562-work\week-04\ridgeline-hotels
+Model:   claude-sonnet-5
+
+Tools offered: search_policy, get_leave_balance, save_reply
+
+Step 1: search_policy
+  input:  {"query": "bereavement leave grandparent paid days"}
+  result: <excerpt rank="1" source="bereavement-and-family-leave.html" section="Bereavement leave" score="0.775">
+Bereavement and Family Leave > Bereavement leave
+After the death of a spouse or partner, child, parent, or sibling, you receive up to 5 paid days off. After the death of a grandparent, grandchild, ...
+
+Step 2: get_leave_balance
+  input:  {}
+  result: Leave balance for Kevin Walsh (kevin.walsh@ridgelinehotels.example), from employees.csv:
+- PTO Days Remaining: 10
+- Sick Days Remaining: 6
+
+Claude: Hi Kevin,
+
+I'm sorry for the loss of your grandmother.
+
+Per our Bereavement and Family Leave policy, for the death of a grandparent you're entitled to up to 3 paid days off, and these don't need to be taken consecutively—just used within 60 days of the loss (source: bereavement-and-family-leave.html, "Bereavement leave"). This leave is paid and won't reduce your PTO or sick balances.
+
+To use it, just let your supervisor know as soon as you can — no documentation is required (source: bereavement-and-family-leave.html, "How to request bereavement leave").
+
+If you need additional time beyond the 3 paid bereavement days (for example, for travel to Albuquerque), you're welcome to use your PTO — you currently have 10 PTO days remaining.
+
+Please let us know if you need anything else, and again, I'm sorry for your loss.
+
+Best,
+People and Culture
+
+Step 3: save_reply
+  input:  {"reply_text": "Hi Kevin,\n\nI'm sorry for the loss of your grandmother.\n\nPer our Bereavement and Family Leave policy, for the death of a grandparent you're entitled to up to 3 paid days off, and these don't need to be taken consecutively—just used within 60 days of the loss (source: bereavement-and-family-leave.html, \"Bereavement leave\"). This leave is paid and won't reduce your PTO or sick balances.\n\nTo use it, just let your supervisor know as soon as you can — no documentation is required (source: bereavement-and-family-leave.html, \"How to request bereavement leave\").\n\nIf you need additional time beyond the 3 paid bereavement days (for example, for travel to Albuquerque), you're welcome to use your PTO — you currently have 10 PTO days remaining.\n\nPlease let us know if you need anything else, and again, I'm sorry for your loss.\n\nBest,\nPeople and Culture", "needs_human_review": false}
+  result: Draft saved to week-04/drafts/ridgeline-hotels-02-kevin-bereavement-20261116-142013.txt. Nothing was sent.
+
+Claude: Draft reply saved for HR review. Summary: Kevin is eligible for up to 3 paid bereavement days for the loss of a grandparent (no documentation needed, doesn't affect PTO/sick balance), and can supplement with his 10 remaining PTO days if he needs more time for travel to Albuquerque.
+
+======================================================================
+Stopped: Claude replied without a tool request (stop_reason: end_turn).
+Tool calls: 3
+======================================================================
+Draft saved to week-04/drafts/ridgeline-hotels-02-kevin-bereavement-20261116-142013.txt (not sent)
+
+DRAFT
+Hi Kevin,
+
+I'm sorry for the loss of your grandmother.
+
+Per our Bereavement and Family Leave policy, for the death of a grandparent you're entitled to up to 3 paid days off, and these don't need to be taken consecutively—just used within 60 days of the loss (source: bereavement-and-family-leave.html, "Bereavement leave"). This leave is paid and won't reduce your PTO or sick balances.
+
+To use it, just let your supervisor know as soon as you can — no documentation is required (source: bereavement-and-family-leave.html, "How to request bereavement leave").
+
+If you need additional time beyond the 3 paid bereavement days (for example, for travel to Albuquerque), you're welcome to use your PTO — you currently have 10 PTO days remaining.
+
+Please let us know if you need anything else, and again, I'm sorry for your loss.
+
+Best,
+People and Culture
+Needs human review: false
+
+Total tokens: 6767 input, 1002 output

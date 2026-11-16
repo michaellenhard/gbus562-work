@@ -1,0 +1,18 @@
+To: dana.whitfield@hartwellfoods.example
+Subject: Re: Vacation days
+Needs human review: no
+Status: DRAFT - not sent
+
+Hi Dana,
+
+Here's your current balance:
+- Vacation days left: 9
+- Sick days left: 6
+- Personal days left: 1
+
+Regarding carryover: you can carry up to 5 unused vacation days into the next calendar year. Any carried-over days must be used within the first three months of that year, or they're lost. Unused days beyond the 5-day limit are forfeited at year-end and are not paid out. (Source: leave-policy.html, "Carrying vacation into next year")
+
+Let me know if you have any other questions!
+
+Best,
+HR

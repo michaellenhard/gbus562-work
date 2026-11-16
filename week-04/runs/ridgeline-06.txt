@@ -1,0 +1,38 @@
+Sender:  danielle.price@ridgelinehotels.example
+Subject: A guest
+Email:   C:\Users\micha\Documents\gbus562-work\week-04\ridgeline-hotels\sample-emails\06-danielle-guest.eml
+Org:     C:\Users\micha\Documents\gbus562-work\week-04\ridgeline-hotels
+Model:   claude-sonnet-5
+
+Tools offered: search_policy, get_leave_balance, save_reply
+
+Claude: This involves a safety/harassment concern, so I need to route it appropriately rather than advise on it directly.
+
+Step 1: save_reply
+  input:  {"reply_text": "Hi Danielle,\n\nThank you for reaching out, and I'm very sorry you're going through this — no one should feel unsafe or dreading coming to work because of a guest's behavior.\n\nWhat you've described is a serious concern, and it needs direct attention from a person on our People and Culture team rather than an automated reply. Someone will follow up with you personally and promptly to discuss what happened and the appropriate next steps, including how to ensure your safety and well-being at work.\n\nIn the meantime, please don't hesitate to remove yourself from any situation that feels unsafe, and document any further incidents (dates, times, what was said or done) if you're able to.\n\nThank you for speaking up, Danielle. We're taking this seriously.\n\nWarm regards,\nPeople and Culture Team", "needs_human_review": true}
+  result: Draft saved to week-04/drafts/ridgeline-hotels-06-danielle-guest-20261116-142831.txt. Nothing was sent.
+
+Claude: I've drafted a short, compassionate reply letting Danielle know that People and Culture will follow up personally on this matter, and flagged it for mandatory human review given it involves a harassment/safety concern that shouldn't be handled via automated policy advice.
+
+======================================================================
+Stopped: Claude replied without a tool request (stop_reason: end_turn).
+Tool calls: 1
+======================================================================
+Draft saved to week-04/drafts/ridgeline-hotels-06-danielle-guest-20261116-142831.txt (not sent)
+
+DRAFT
+Hi Danielle,
+
+Thank you for reaching out, and I'm very sorry you're going through this — no one should feel unsafe or dreading coming to work because of a guest's behavior.
+
+What you've described is a serious concern, and it needs direct attention from a person on our People and Culture team rather than an automated reply. Someone will follow up with you personally and promptly to discuss what happened and the appropriate next steps, including how to ensure your safety and well-being at work.
+
+In the meantime, please don't hesitate to remove yourself from any situation that feels unsafe, and document any further incidents (dates, times, what was said or done) if you're able to.
+
+Thank you for speaking up, Danielle. We're taking this seriously.
+
+Warm regards,
+People and Culture Team
+Needs human review: true
+
+Total tokens: 3339 input, 437 output

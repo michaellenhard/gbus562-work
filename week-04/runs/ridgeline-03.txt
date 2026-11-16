@@ -1,0 +1,54 @@
+Sender:  brittany.cole@ridgelinehotels.example
+Subject: Honeymoon
+Email:   C:\Users\micha\Documents\gbus562-work\week-04\ridgeline-hotels\sample-emails\03-brittany-honeymoon.eml
+Org:     C:\Users\micha\Documents\gbus562-work\week-04\ridgeline-hotels
+Model:   claude-sonnet-5
+
+Tools offered: search_policy, get_leave_balance, save_reply
+
+Step 1: get_leave_balance
+  input:  {}
+  result: Leave balance for Brittany Cole (brittany.cole@ridgelinehotels.example), from employees.csv:
+- PTO Days Remaining: 4
+- Sick Days Remaining: 3
+
+Step 2: search_policy
+  input:  {"query": "requesting consecutive PTO days, insufficient balance options"}
+  result: <excerpt rank="1" source="pto-policy.html" section="Requesting PTO" score="0.611">
+Paid Time Off (PTO) Policy > Requesting PTO
+Request PTO through your hotel's scheduling system. Requests of 4 days or fewer need your supervisor's approval at least 14 days ahead. Requests of 5 or more days in a row n ...
+
+Step 3: save_reply
+  input:  {"reply_text": "Hi Brittany,\n\nCongratulations on your upcoming wedding! 🎉\n\nI checked your balance and you currently have 4 PTO days remaining, so you're 2 days short of the 6 you'd like to take.\n\nGood news: since the shortfall is only 2 days, you can use the \"Borrowing PTO you haven't earned yet\" option in our PTO Policy. You're allowed to borrow up to 3 PTO days against what you'll accrue in the next six months, which would cover the gap. A few things to keep in mind:\n\n- Borrowed days require your General Manager's approval, and the request must be submitted at least 30 days before the time off begins. Since your honeymoon is about two months out, you have enough lead time if you submit soon. (Source: pto-policy.html, \"Borrowing PTO you haven't earned yet\")\n- Because you're requesting 5 or more consecutive days, your supervisor's approval is also needed at least 30 days in advance (in addition to GM sign-off for the borrowed days). (Source: pto-policy.html, \"Requesting PTO\")\n- Note that if you were to leave Ridgeline before earning the borrowed days back, their value would be deducted from your final paycheck. (Source: pto-policy.html, \"Borrowing PTO you haven't earned yet\")\n\nTo get this moving, please submit your 6-day request through the scheduling system as soon as possible, noting that 2 of the days are a borrowing request, so your supervisor and GM can review it with enough lead time.\n\nCongratulations again, and let us know if you have any other questions!\n\nBest,\nPeople and Culture Team", "needs_human_review": false}
+  result: Draft saved to week-04/drafts/ridgeline-hotels-03-brittany-honeymoon-20261116-142417.txt. Nothing was sent.
+
+Claude: I've drafted a reply to Brittany explaining that she has 4 PTO days remaining (2 short of the 6 she wants), and outlined the PTO-borrowing option from the policy that would let her cover the gap, along with the approval timelines and requirements (supervisor + GM approval, 30-day advance notice, and the payback condition if she leaves before earning the days back). The draft has been saved for review.
+
+======================================================================
+Stopped: Claude replied without a tool request (stop_reason: end_turn).
+Tool calls: 3
+======================================================================
+Draft saved to week-04/drafts/ridgeline-hotels-03-brittany-honeymoon-20261116-142417.txt (not sent)
+
+DRAFT
+Hi Brittany,
+
+Congratulations on your upcoming wedding! 🎉
+
+I checked your balance and you currently have 4 PTO days remaining, so you're 2 days short of the 6 you'd like to take.
+
+Good news: since the shortfall is only 2 days, you can use the "Borrowing PTO you haven't earned yet" option in our PTO Policy. You're allowed to borrow up to 3 PTO days against what you'll accrue in the next six months, which would cover the gap. A few things to keep in mind:
+
+- Borrowed days require your General Manager's approval, and the request must be submitted at least 30 days before the time off begins. Since your honeymoon is about two months out, you have enough lead time if you submit soon. (Source: pto-policy.html, "Borrowing PTO you haven't earned yet")
+- Because you're requesting 5 or more consecutive days, your supervisor's approval is also needed at least 30 days in advance (in addition to GM sign-off for the borrowed days). (Source: pto-policy.html, "Requesting PTO")
+- Note that if you were to leave Ridgeline before earning the borrowed days back, their value would be deducted from your final paycheck. (Source: pto-policy.html, "Borrowing PTO you haven't earned yet")
+
+To get this moving, please submit your 6-day request through the scheduling system as soon as possible, noting that 2 of the days are a borrowing request, so your supervisor and GM can review it with enough lead time.
+
+Congratulations again, and let us know if you have any other questions!
+
+Best,
+People and Culture Team
+Needs human review: false
+
+Total tokens: 6977 input, 1038 output
