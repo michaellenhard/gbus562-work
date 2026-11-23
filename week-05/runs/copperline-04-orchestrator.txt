@@ -1,0 +1,38 @@
+Model:   claude-sonnet-5
+Company: C:\Users\micha\Documents\gbus562-work\week-05\copperline-coffee
+Email:   week-05\copperline-coffee\supplier-emails\04-pelham-maintenance-closure.eml
+Drafts:  week-05/drafts/copperline-coffee
+Columns found:
+  parts.csv: part_id=part_id, on_hand=on_hand, supplier=supplier, description=description
+  inbound.csv: po_number=po_number, part_id=part_id, supplier=supplier, arrives_day=arrives_in_days, qty=qty
+  bill-of-materials.csv: part_id=part_id, per_unit=per_unit, product=product
+  orders.csv: order_id=order_id, contact_email=contact_email, late_penalty=late_penalty, ship_day=ship_by_day, customer=customer, qty=units, product=product
+  suppliers.csv: contact_email=contact_email, part_id=part_id, contact_name=contact_name, supplier=supplier
+    [orchestrator] call 1: 1434 input + 423 output tokens
+
+######################################################################
+CHOICE 1: finish {"summary": "Pelham Fittings notified of a one-week plant maintenance closure starting in four weeks. They confirmed PO-5540 (60 SW-3 steam wands) ships before the closure and will arrive on the originally scheduled date — no impact to quantity or timing. No orders are at risk, so no supplier reply or customer notice was drafted. No action needed from purchasing at this time.", "decision_needed": false}
+######################################################################
+
+======================================================================
+SUMMARY
+======================================================================
+Drafts saved: 0
+
+Drafts marked for a person: 0
+
+Decisions for a person: 0
+
+Total tokens: 1857 (1434 input, 423 output)
+
+Tokens used by each specialist:
+  analyst            0 calls         0 input        0 output
+  supplier-writer    0 calls         0 input        0 output
+  customer-writer    0 calls         0 input        0 output
+  reviewer           0 calls         0 input        0 output
+  orchestrator       1 calls      1434 input      423 output
+  total                           1434 input      423 output
+
+Stopped: Claude called finish.  (1 tool calls)
+Orchestrator's summary: Pelham Fittings notified of a one-week plant maintenance closure starting in four weeks. They confirmed PO-5540 (60 SW-3 steam wands) ships before the closure and will arrive on the originally scheduled date — no impact to quantity or timing. No orders are at risk, so no supplier reply or customer notice was drafted. No action needed from purchasing at this time.
+Decision needed by a person: no

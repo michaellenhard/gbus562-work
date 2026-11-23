@@ -1,0 +1,29 @@
+To: k.walsh@northgatedrive.example
+Subject: Re: PO-7781 - MC-500 controllers - revised shipment schedule
+Status: not sent
+Needs a person: YES
+  - orders at risk with a late penalty: O-1043
+Reviewer: APPROVE after 0 revision(s)
+Name check: passed
+
+DRAFT
+Subject: RE: PO-7781 - MC-500 controllers - revised shipment schedule
+
+Hello Karen,
+
+Thank you for the update. To confirm, we understand the revised schedule as: 120 of the 400 MC-500 controllers arriving on day 5, with the remaining 280 arriving on day 26 (three weeks later than originally planned).
+
+This shortfall affects three of our orders, totaling 90 units short of what we need before day 26, with delays ranging from 8 to 12 days against original ship dates. One of these orders carries a late penalty on our side, so the timing is especially important to us.
+
+We're not able to share details on our customers. Could you let us know if there's any way to ship more than 120 units on day 5, or to pull forward any portion of the remaining 280 units ahead of day 26? Either would help us reduce the impact.
+
+We'll confirm how we'd like to proceed by the end of this week.
+
+Purchasing, Brookfield Bicycle Company
+
+REVIEWER NOTES
+Wait — let me double check the arithmetic in the draft.
+
+REVISE
+
+1. The draft states delays "ranging from 8 to 12 days against original ship dates." Computed from the facts: O-1043 (ship day 14, ready day 26) = 12 days late; O-1044 (ship day 18, ready day 26) = 8 days late; O-1045 (ship day 21, ready day 26) = 5 days late. The actual range is 5 to 12 days, not 8 to 12. Change "ranging from 8 to 12 days" to "ranging from 5 to 12 days."

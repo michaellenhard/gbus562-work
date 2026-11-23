@@ -1,0 +1,26 @@
+To: k.walsh@northgatedrive.example
+Subject: Re: PO-7781 - MC-500 controllers - revised shipment schedule
+Status: not sent
+Needs a person: YES
+  - orders at risk with a late penalty: O-1043
+Reviewer: APPROVE after 1 revision(s)
+Name check: passed
+
+DRAFT
+Subject: RE: PO-7781 - MC-500 controllers - revised shipment schedule
+
+Hello Karen,
+
+Thank you for the update. To confirm our understanding: PO-7781 will now arrive as 120 units on day 5 (as originally scheduled) and the remaining 280 units on day 26, three weeks later than planned.
+
+This shortfall affects three of our orders, totaling 90 units short of what we need before day 26, with the earliest need date on day 14. One of these orders carries a late penalty on our side.
+
+We can't accept this delay as-is without impact. Please let us know if there's any way to expedite even a partial quantity of the 280 units ahead of day 26 — specifically, getting us 90 units sooner would resolve the shortfall across all three affected orders.
+
+As for customer details, we're not able to share that, but we can tell you the impact is 90 units short, with our earliest-needed order due on day 14 — 12 days before the revised arrival on day 26.
+
+We'll confirm our decision on how to proceed by this week, as you requested.
+
+Thank you for flagging this early.
+
+Purchasing, Brookfield Bicycle Company

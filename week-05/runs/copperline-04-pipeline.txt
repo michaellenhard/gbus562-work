@@ -1,0 +1,91 @@
+Model:   claude-sonnet-5
+Company: C:\Users\micha\Documents\gbus562-work\week-05\copperline-coffee
+Email:   week-05\copperline-coffee\supplier-emails\04-pelham-maintenance-closure.eml
+Drafts:  week-05/drafts/copperline-coffee
+Columns found:
+  parts.csv: part_id=part_id, on_hand=on_hand, supplier=supplier, description=description
+  inbound.csv: po_number=po_number, part_id=part_id, supplier=supplier, arrives_day=arrives_in_days, qty=qty
+  bill-of-materials.csv: part_id=part_id, per_unit=per_unit, product=product
+  orders.csv: order_id=order_id, contact_email=contact_email, late_penalty=late_penalty, ship_day=ship_by_day, customer=customer, qty=units, product=product
+  suppliers.csv: contact_email=contact_email, part_id=part_id, contact_name=contact_name, supplier=supplier
+
+======================================================================
+STEP 1: supply analyst
+======================================================================
+
+>>> HANDOFF  coordinator -> analyst: supplier email
+    From: Owen Brady <o.brady@pelhamfittings.example> To: Purchasing <purchasing@copperlinecoffee.example> Subject: Plant maintenance closure - PO-5540 not affected Hello, A quick note for your planning: our plant will close for one week of annual maintenance, starting four weeks from today. Your open order, PO-5540 for 60 SW-3 steam wands, ships before the closure and will arrive on the scheduled dat ...
+    [analyst] call 1: 1820 input + 160 output tokens
+
+>>> HANDOFF  analyst -> supply server (get_part): tool call 1
+    {"part_id": "SW-3"}
+
+>>> HANDOFF  supply server (get_part) -> analyst: tool result
+    { "part_id": "SW-3", "description": "Steam wand", "supplier": "Pelham Fittings", "on_hand": 40, "scheduled_shipments": [ { "po_number": "PO-5540", "supplier": "Pelham Fittings", "qty": 60, "arrives_day": 11 } ], "used_in_products": [ { "product": "Cafe Duo", "parts_per_unit": 1 } ] }
+
+>>> HANDOFF  analyst -> supply server (get_orders_for_part): tool call 2
+    {"part_id": "SW-3"}
+
+>>> HANDOFF  supply server (get_orders_for_part) -> analyst: tool result
+    { "part_id": "SW-3", "orders": [ { "order_id": "O-2202", "customer": "Harbor Hotel Group", "product": "Cafe Duo", "units_ordered": 15, "parts_per_unit": 1, "units_needed": 15, "ship_day": 9, "late_penalty": false }, { "order_id": "O-2204", "customer": "Kettle & Crumb Bakery", "product": "Cafe Duo", "units_ordered": 10, "parts_per_unit": 1, "units_needed": 10, "ship_day": 15, "late_penalty": false  ...
+    [analyst] call 2: 2583 input + 138 output tokens
+
+>>> HANDOFF  analyst -> supply server (check_coverage): tool call 3
+    {"part_id": "SW-3", "arrivals": [{"qty": 60, "day": 11}]}
+
+>>> HANDOFF  supply server (check_coverage) -> analyst: tool result
+    { "part_id": "SW-3", "on_hand": 40, "arrivals_used": [ { "qty": 60, "day": 11 } ], "rule": "Orders are filled complete in ship-day order; a short order holds up the ones after it. first_day_can_ship null means no arrival covers it.", "orders": [ { "order_id": "O-2202", "customer": "Harbor Hotel Group", "product": "Cafe Duo", "units_needed": 15, "ship_day": 9, "late_penalty": false, "status": "cove ...
+    [analyst] call 3: 3142 input + 188 output tokens
+
+>>> HANDOFF  analyst -> coordinator: brief after 3 tool calls (in full below)
+
+BRIEF
+{
+  "part_id": "SW-3",
+  "what_changed": "No change: PO-5540 (60 units) still arrives on day 11, ahead of the plant's one-week maintenance closure starting on day 28.",
+  "orders_at_risk": [],
+  "options": [],
+  "decisions_for_a_person": [],
+  "supplier_questions": []
+}
+
+======================================================================
+STEP 2: customer notices
+======================================================================
+No orders at risk: skipping customer notices.
+
+======================================================================
+STEP 3: reply to the supplier
+======================================================================
+
+>>> HANDOFF  coordinator -> supplier writer: email and brief, customer names removed
+    {"part_id": "SW-3", "what_changed": "No change: PO-5540 (60 units) still arrives on day 11, ahead of the plant's one-week maintenance closure starting on day 28.", "orders_at_risk": [], "options": [], "decisions_for_a_person": [], "supplier_questions": []}
+    [supplier-writer] call 1: 644 input + 13 output tokens
+
+>>> HANDOFF  supplier writer -> coordinator: draft
+    NO REPLY NEEDED
+
+>>> HANDOFF  coordinator -> drafts folder: nothing saved: no reply needed
+
+FINAL DRAFT TO SUPPLIER
+NO REPLY NEEDED
+Marked for a person: no
+The supplier writer found no reply is needed: nothing saved.
+
+======================================================================
+SUMMARY
+======================================================================
+Drafts saved: 0
+
+Drafts marked for a person: 0
+
+Decisions for a person: 0
+
+Total tokens: 8688 (8189 input, 499 output)
+
+Tokens used by each specialist:
+  analyst            3 calls      7545 input      486 output
+  supplier-writer    1 calls       644 input       13 output
+  customer-writer    0 calls         0 input        0 output
+  reviewer           0 calls         0 input        0 output
+  total                           8189 input      499 output

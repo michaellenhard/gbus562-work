@@ -1,0 +1,30 @@
+Model: claude-sonnet-5
+Email: week-05\brookfield-bikes\supplier-emails\03-keystone-on-schedule.eml
+    [orchestrator] call 1: 1422 input + 284 output tokens
+
+######################################################################
+CHOICE 1: finish {"summary": "Keystone Battery Co. confirmed PO-7790 (150 BP-48 battery packs) shipped on schedule and will arrive as planned. This is a routine on-track status update with no change to quantity, timing, or terms, so no supplier reply or customer notices are needed.", "decision_needed": false}
+######################################################################
+
+======================================================================
+SUMMARY
+======================================================================
+Drafts saved: 0
+
+Drafts marked for a person: 0
+
+Decisions for a person: 0
+
+Total tokens: 1706 (1422 input, 284 output)
+
+Tokens used by each specialist:
+  analyst            0 calls         0 input        0 output
+  supplier-writer    0 calls         0 input        0 output
+  customer-writer    0 calls         0 input        0 output
+  reviewer           0 calls         0 input        0 output
+  orchestrator       1 calls      1422 input      284 output
+  total                           1422 input      284 output
+
+Stopped: Claude called finish.  (1 tool calls)
+Orchestrator's summary: Keystone Battery Co. confirmed PO-7790 (150 BP-48 battery packs) shipped on schedule and will arrive as planned. This is a routine on-track status update with no change to quantity, timing, or terms, so no supplier reply or customer notices are needed.
+Decision needed by a person: no

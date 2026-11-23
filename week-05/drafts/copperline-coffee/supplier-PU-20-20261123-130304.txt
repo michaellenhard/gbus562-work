@@ -1,0 +1,23 @@
+To: d.kessler@danforthpump.example
+Subject: Re: PO-5512 - PU-20 pumps - partial shipment
+Status: not sent
+Needs a person: YES
+  - orders at risk with a late penalty: O-2203, O-2205
+Reviewer: APPROVE after 0 revision(s)
+Name check: passed
+
+DRAFT
+Subject: RE: PO-5512 - PU-20 pumps - partial shipment
+
+Hello Diane,
+
+Thank you for the update. To confirm our understanding: of the 200 PU-20 pumps on PO-5512, 40 will arrive on the scheduled date (day 4), with the remaining 160 now arriving 15 days later (day 19).
+
+This shortfall affects three of our orders, with a combined shortage of 55 units and delays of up to 7 days against original ship dates for orders scheduled before day 19.
+
+We're not able to share customer names or order details — that information is internal. We can tell you that the delay has a real impact on our commitments, so we'd ask that you look for any way to pull the remaining 160 units in sooner, even a partial advance shipment ahead of day 19 would help reduce the impact.
+
+Please let us know if any earlier partial delivery becomes possible.
+
+Regards,
+Purchasing, Copperline Coffee Machines
