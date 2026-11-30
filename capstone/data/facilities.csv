@@ -1,0 +1,6 @@
+facility_id,name,type,capacity,hourly_fee,notes
+F1,Riverside Soccer Field A,soccer field,150,40,Full-size field with lights; available until 10:00 PM
+F2,Riverside Soccer Field B,soccer field,100,30,Youth-size field; no lights; available until sunset
+F3,Oak Grove Picnic Pavilion,picnic pavilion,80,25,Covered pavilion with 10 tables and 2 grills; electrical outlets
+F4,Courthouse Community Room,community room,60,35,Indoor room with kitchenette and projector; tables and chairs included
+F5,Library Annex Meeting Room,meeting room,20,15,Small indoor room with whiteboard; no food allowed

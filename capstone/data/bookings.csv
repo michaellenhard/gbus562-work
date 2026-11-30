@@ -1,0 +1,12 @@
+booking_id,facility_id,date,start_time,end_time,booked_by,status
+B101,F1,2027-03-06,09:00,12:00,Stafford Youth Soccer League,confirmed
+B102,F1,2027-03-06,13:00,16:00,Stafford Youth Soccer League,confirmed
+B103,F2,2027-03-06,10:00,12:00,Little Kickers Club,confirmed
+B104,F1,2027-03-10,18:00,21:00,Adult Coed Rec League,confirmed
+B105,F3,2027-03-13,11:00,15:00,Jordan family reunion,confirmed
+B106,F4,2027-01-16,14:00,17:00,Garden Club of Stafford,confirmed
+B107,F4,2027-02-13,17:00,21:00,Patel birthday party,confirmed
+B108,F5,2027-01-12,18:30,20:00,Neighborhood Watch Group,confirmed
+B109,F3,2027-04-17,10:00,14:00,Hillcrest Elementary PTA,pending
+B110,F2,2027-03-20,09:00,11:00,Little Kickers Club,confirmed
+B111,F4,2027-03-20,09:00,12:00,Senior Fitness Group,confirmed
