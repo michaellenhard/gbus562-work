@@ -20,6 +20,9 @@ resident and no booking is ever confirmed: staff review every draft.
 The API key is read from API-Key.txt in the folder above the repository and is never
 written anywhere.
 
+ask(request, model) takes an optional model name (default claude-sonnet-5);
+ask_with_usage() also returns the input and output token counts.
+
 Usage:
     python capstone/assistant.py --request "Can I book Field B on March 6 from 1 to 3 PM?"
 """
@@ -65,7 +68,12 @@ OUTPUT_SCHEMA = {
 
 
 class AssistantError(Exception):
-    """A problem to report to the user in plain words."""
+    """A problem to report to the user in plain words. usage holds the
+    (input_tokens, output_tokens) a failed call still used, or (0, 0) if none."""
+
+    def __init__(self, message, usage=(0, 0)):
+        super().__init__(message)
+        self.usage = usage
 
 
 def read_text(path):
@@ -106,13 +114,19 @@ def check_confirmation(result):
     return result
 
 
-def ask(request):
+def ask(request, model=MODEL):
     """One model call. Returns the parsed JSON as a dict."""
+    result, _usage = ask_with_usage(request, model)
+    return result
+
+
+def ask_with_usage(request, model=MODEL):
+    """One model call. Returns (result dict, (input_tokens, output_tokens))."""
     system = read_text(PROMPT_FILE)
     message = build_message(request)
     try:
         response = make_client().messages.create(
-            model=MODEL,
+            model=model,
             max_tokens=MAX_TOKENS,
             system=system,
             messages=[{"role": "user", "content": message}],
@@ -127,17 +141,18 @@ def ask(request):
     except anthropic.APIConnectionError:
         raise AssistantError("Could not reach the Anthropic API. Check your internet connection.")
 
+    usage = (response.usage.input_tokens, response.usage.output_tokens)
     if response.stop_reason == "refusal":
-        raise AssistantError("The model declined the request (stop_reason: refusal).")
+        raise AssistantError("The model declined the request (stop_reason: refusal).", usage)
     if response.stop_reason == "max_tokens":
-        raise AssistantError(f"The response hit the {MAX_TOKENS}-token limit.")
+        raise AssistantError(f"The response hit the {MAX_TOKENS}-token limit.", usage)
 
     text = "".join(b.text for b in response.content if b.type == "text")
     try:
         result = json.loads(text)
     except json.JSONDecodeError:
-        raise AssistantError(f"The model did not return valid JSON:\n{text}")
-    return check_confirmation(result)
+        raise AssistantError(f"The model did not return valid JSON:\n{text}", usage)
+    return check_confirmation(result), usage
 
 
 def main():
