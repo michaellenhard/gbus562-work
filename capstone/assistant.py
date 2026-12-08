@@ -226,6 +226,12 @@ def to_hhmm(minutes):
     return f"{minutes // 60:02d}:{minutes % 60:02d}"
 
 
+def to_12h(minutes):
+    """540 -> '9:00 AM', 720 -> '12:00 PM'."""
+    h, m = divmod(minutes, 60)
+    return f"{(h % 12) or 12}:{m:02d} {'AM' if h < 12 else 'PM'}"
+
+
 def to_date(text):
     try:
         return date.fromisoformat(text.strip())
@@ -297,12 +303,33 @@ def check_availability(facility_id, date, start, end, **_):
         "date": day.isoformat(),
         "start": to_hhmm(s),
         "end": to_hhmm(e),
+        "requested_time": f"{to_12h(s)} to {to_12h(e)}",
         "available": not clashes,
-        "conflicts": [f"{to_hhmm(bs)}-{to_hhmm(be)}" for bs, be in clashes],
+        # The existing bookings' own times, which are not the requested time.
+        "conflicts": [
+            {"start": to_hhmm(bs), "end": to_hhmm(be), "time": f"{to_12h(bs)} to {to_12h(be)}"}
+            for bs, be in clashes
+        ],
     }
     if clashes:
         result["alternative"] = find_alternative(fac, day, s, e)
     return result
+
+
+def alternative(fac, day, start, end, relation):
+    return {"facility": fac["name"], "facility_id": fac["facility_id"], "date": day.isoformat(),
+            "start": to_hhmm(start), "end": to_hhmm(end),
+            "time": f"{to_12h(start)} to {to_12h(end)}", "relation_to_request": relation}
+
+
+def describe_later_slot(s, e, alt_start):
+    """How a later slot at the same facility relates to the requested time, in plain words."""
+    if alt_start == e:
+        return "same facility and day, starting right when the requested time would have ended"
+    if alt_start < e:
+        return ("same facility and day, starting later than requested; it overlaps part of the "
+                "requested time, so it is a shifted time, not a slot right after")
+    return "same facility and day, later than the requested time"
 
 
 def find_alternative(fac, day, s, e):
@@ -314,8 +341,7 @@ def find_alternative(fac, day, s, e):
     start = s + 30
     while start + length <= closes:
         if start >= opens and not overlaps(start, start + length, busy):
-            return {"facility": fac["name"], "facility_id": fid, "date": day.isoformat(),
-                    "start": to_hhmm(start), "end": to_hhmm(start + length)}
+            return alternative(fac, day, start, start + length, describe_later_slot(s, e, start))
         start += 30
     for other in facilities().values():
         oid = other["facility_id"]
@@ -323,8 +349,7 @@ def find_alternative(fac, day, s, e):
             continue
         o_open, o_close = open_hours(oid, day)
         if o_open <= s and e <= o_close and not overlaps(s, e, busy_times(oid, day)):
-            return {"facility": other["name"], "facility_id": oid, "date": day.isoformat(),
-                    "start": to_hhmm(s), "end": to_hhmm(e)}
+            return alternative(other, day, s, e, "same day and time at another facility of the same type")
     return None
 
 
