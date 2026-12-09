@@ -1,21 +1,30 @@
 # Capstone: Recreation Facility Booking Assistant
 
-> **Note:** Stafford County Parks & Recreation is used here only as the setting for a class project. All data, fees, bookings, and rules in this folder are made up and are **not** official Stafford County policy.
+> **Note:** All data, fees, bookings, and rules here are made up for a class project and are **not** official Stafford County policy.
 
-A rough first version of a booking assistant for parks and recreation staff. It reads a resident's booking request, checks it against the facilities, existing bookings, and rental rules, and returns a draft reply for staff to review. It never confirms a booking; staff approve every reply.
+## What It Does
+A facility booking assistant for a fictional Stafford County Parks & Recreation department. Today, front-desk staff answer every booking request by checking calendars, fees, and rental rules by hand, which is slow and leads to double-booked fields and wrong quotes. With this tool, a facilities coordinator pastes in a resident's request, and Claude decides which tools to call to check availability, open hours, lead time, capacity, and fees. Code does all the date and fee math, so answers are consistent. The tool then drafts a friendly reply, including one real alternative when the slot is taken, and a staff member reviews and sends it. A guardrail in code holds any reply that claims a booking is confirmed, because only staff can confirm.
 
-## Files
-- `proposal.md`: the capstone proposal.
-- `assistant.py`: sends one request to Claude and prints JSON.
-- `assistant-prompt.txt`: the system prompt.
-- `data/facilities.csv`, `data/bookings.csv`, `data/rental-rules.md`: made-up sample data.
+## Demo
+Watch the demo: https://youtu.be/ZzvVgpFIfwQ
 
-## Usage
-Run from the repository root with the repo's virtual environment (it has the `anthropic` package):
+![Three booking requests run in PowerShell: an open soccer field slot, a taken Community Room slot with a 12-3 PM alternative, and a request to confirm a booking that the assistant hands to staff](screenshot.png)
+
+*Three sample runs: an open slot with the resident fee quoted, a taken slot with the conflicting booking time and a real alternative, and a "just confirm my booking" request that the assistant refers to staff instead of confirming.*
+
+## How to Run
+On Windows, in PowerShell, from the top of the repository:
+
+```powershell
+# 1. Create the virtual environment and install the requirements
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r capstone\requirements.txt
+
+# 2. Put your Anthropic API key in API-Key.txt in the folder ABOVE the repository (never inside the repo)
+Set-Content -Path ..\API-Key.txt -Value "your-api-key-here" -NoNewline
+
+# 3. Run a request (--today is optional; it fixes "today's" date so test runs give the same results)
+.venv\Scripts\python.exe capstone\assistant.py --today 2026-12-08 --request "Hi, I'm Dana Brooks. Can I book the Community Room on Saturday, March 20, 2027 from 10 am to 1 pm for a baby shower of about 30 people?"
 ```
-.venv\Scripts\python.exe capstone/assistant.py --request "Can I book the picnic pavilion on April 17 from 11 to 3 for a birthday party of 40 people?"
-```
 
-Output fields: `facility`, `available` (yes, no, or unclear), `reply` (draft to the resident), and `needs_person` (true or false).
-
-The API key is read from `API-Key.txt` in the folder above the repository and is never written to any file.
+The tool prints JSON with `facility`, `available` (yes, no, or unclear), `reply` (the draft to the resident), and `needs_person` (true or false). Each run is also added to `capstone/runs/log.jsonl`.

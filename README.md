@@ -13,3 +13,4 @@ This repository holds my coursework for GBUS 562.
 5. Week 5: a team of AI agents that prepares a bicycle maker's response to supplier emails, built with Claude Code.
 6. Week 6: test cases, an evaluation, and an output guardrail for my capstone, a recreation facility booking assistant, built with Claude Code.
 7. Week 7: a two-model comparison of cost, speed, and quality for my capstone booking assistant, built with Claude Code.
+8. Capstone: a facility booking assistant for a fictional Stafford County Parks & Recreation department, built with Claude Code.
